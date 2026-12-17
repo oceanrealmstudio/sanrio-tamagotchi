@@ -2654,5 +2654,15 @@ else if(S.pet.stage==='egg') say(S.gen>1 ? '寶寶的蛋在這裡，點一點孵
 else if(S.stats.sick) say('身體不舒服…快吃藥', 3200);
 else say('歡迎回來！'+petLabel()+'在等你 ♪', 2800);
 </script>
+
+<div id="backup-bar" style="position:fixed;right:8px;bottom:8px;z-index:99999;display:flex;gap:6px">
+<button onclick="exportSave()" style="padding:8px 12px;border-radius:8px;border:1px solid #888;background:#fff;font-size:14px">匯出備份</button>
+<button onclick="document.getElementById('import-file').click()" style="padding:8px 12px;border-radius:8px;border:1px solid #888;background:#fff;font-size:14px">匯入備份</button>
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="importSave(this)">
+</div>
+<script>
+function exportSave(){var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);data[k]=localStorage.getItem(k);}var blob=new Blob([JSON.stringify(data)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='save-backup.json';a.click();}
+function importSave(input){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);Object.keys(data).forEach(function(k){localStorage.setItem(k,data[k]);});alert('匯入成功，重新整理中');location.reload();}catch(e){alert('備份檔格式不對');}};r.readAsText(f);}
+</script>
 </body>
 </html>
