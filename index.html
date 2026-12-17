@@ -2655,14 +2655,14 @@ else if(S.stats.sick) say('身體不舒服…快吃藥', 3200);
 else say('歡迎回來！'+petLabel()+'在等你 ♪', 2800);
 </script>
 
-<div id="backup-bar" style="position:fixed;right:8px;bottom:8px;z-index:99999;display:flex;gap:6px">
-<button onclick="exportSave()" style="padding:8px 12px;border-radius:8px;border:1px solid #888;background:#fff;font-size:14px">匯出備份</button>
-<button onclick="document.getElementById('import-file').click()" style="padding:8px 12px;border-radius:8px;border:1px solid #888;background:#fff;font-size:14px">匯入備份</button>
-<input type="file" id="import-file" accept=".json" style="display:none" onchange="importSave(this)">
+<div id="backup-bar" style="position:fixed;right:8px;bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:99999;display:flex;gap:6px">
+<button type="button" onclick="exportSave()" style="padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid #d63384;background:#fff;color:#333;font-size:14px;font-weight:700">匯出備份</button>
+<button type="button" onclick="document.getElementById('import-file').click()" style="padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid #d63384;background:#fff;color:#333;font-size:14px;font-weight:700">匯入備份</button>
+<input type="file" id="import-file" accept=".json,application/json,text/plain" style="display:none" onchange="importSave(this)">
 </div>
 <script>
-function exportSave(){var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);data[k]=localStorage.getItem(k);}var blob=new Blob([JSON.stringify(data)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='save-backup.json';a.click();}
-function importSave(input){var f=input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);Object.keys(data).forEach(function(k){localStorage.setItem(k,data[k]);});alert('匯入成功，重新整理中');location.reload();}catch(e){alert('備份檔格式不對');}};r.readAsText(f);}
+function exportSave(){try{if(typeof save==='function')save();var data={};data[SAVE_KEY]=localStorage.getItem(SAVE_KEY);if(!data[SAVE_KEY]){alert('目前沒有存檔可匯出');return;}var blob=new Blob([JSON.stringify(data)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sanrio-save-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}catch(e){alert('匯出失敗');}}
+function importSave(input){var f=input.files&&input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);var raw=null;if(data&&typeof data==='object'&&data[SAVE_KEY]!=null){raw=data[SAVE_KEY];}else if(data&&typeof data==='object'&&data.pet){raw=data;}else if(data&&typeof data==='object'){var keys=Object.keys(data);for(var i=0;i<keys.length;i++){var v=data[keys[i]];try{var parsed=typeof v==='string'?JSON.parse(v):v;if(parsed&&typeof parsed==='object'&&parsed.pet&&parsed.gen){raw=parsed;break;}}catch(e2){}}}if(raw==null)throw new Error('no save');var state=typeof raw==='string'?JSON.parse(raw):raw;if(!state||typeof state!=='object'||!state.pet)throw new Error('bad save');var text=JSON.stringify(state);try{window.removeEventListener('beforeunload',save);}catch(e3){}window.save=function(){};localStorage.setItem(SAVE_KEY,text);if(localStorage.getItem(SAVE_KEY)!==text)throw new Error('write failed');input.value='';alert('匯入成功，重新整理中');location.reload();}catch(e){input.value='';alert('備份檔格式不對，沒有匯入三麗鷗存檔');}};r.onerror=function(){input.value='';alert('讀取備份檔失敗');};r.readAsText(f);}
 </script>
 </body>
 </html>
