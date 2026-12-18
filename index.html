@@ -354,6 +354,95 @@
   .route-step.done{background:#eafff1;border-color:#7fd4a8;color:#2e7d52}
   .route-arrow-inline{color:#c46a9b;font-weight:900}
   @media (prefers-reduced-motion:reduce){.pet-svg,.partner,.zzz,.daycare-layer .nanny,.dc-heart{animation:none}}
+
+  /* ===== 響應式（2026-12-18 靜態審計追加；只改版面，不動邏輯/存檔） =====
+     手機 390px：機身 min(360px,92vw) 本身不溢出，但螢幕內圖示列觸控高僅約
+     21px、面板左右各 14px 擠壓 5 欄操作鈕；PC 1280px 原 max-width:480px
+     置中、機身固定 360px 過小，改機身/面板並排、圖鑑與家系圖全寬。 */
+  html,body{overflow-x:hidden;overflow-x:clip}
+  main{width:100%;padding-bottom:76px} /* 底部留白避開固定備份列 */
+  #backup-bar{max-width:calc(100vw - 16px)}
+  @media(max-width:560px){
+    body{padding-top:14px;padding-left:10px;padding-right:10px}
+    h1{font-size:20px}
+    .sub{font-size:12.5px}
+    .icon-bar button{min-height:32px}
+    .icon-bar button svg{width:18px;height:18px}
+    .menu-label{font-size:11.5px;padding:3px 9px}
+    .hearts{font-size:12px;letter-spacing:1px}
+    .bubble{font-size:12.5px;max-width:94%}
+    .daycare-sign{font-size:11.5px;padding:3px 9px;max-width:92%;
+      white-space:normal;text-align:center;line-height:1.3}
+    .status-card{inset:11% 6% auto;font-size:12.5px}
+    .btns,.btn-labels{gap:22px}
+    .actions{gap:6px}
+    .act{min-height:60px;font-size:12.5px;padding:6px 1px}
+    .choices{gap:7px}
+    .dex-grid{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
+    .residents{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+    .dex-tabs button{font-size:12.5px;padding:8px 2px;min-height:44px}
+    .sound-btn{min-height:40px}
+    .album-head{flex-wrap:wrap}
+    .album-hint{white-space:normal}
+    .bar-row{gap:6px}
+    .bar-row label{width:40px}
+    .bar-row output{width:48px}
+    .name-row input{font-size:16px} /* 防 iOS 聚焦自動放大 */
+    .name-row button{flex:none;padding:10px 14px}
+  }
+  @media(max-width:360px){
+    .brand{font-size:11px;letter-spacing:.18em}
+    .bow{width:64px}
+    .pbtn{width:48px;height:48px}
+    .pbtn.b{width:54px;height:54px}
+    .btns,.btn-labels{gap:18px}
+    .btn-labels span{width:48px}
+    .btn-labels span:nth-child(2){width:54px}
+    .icon-bar button{min-height:30px}
+    .icon-bar button svg{width:16px;height:16px}
+    .act{font-size:12px}
+  }
+  @media(min-width:561px) and (max-width:899px){
+    body{padding-left:18px;padding-right:18px}
+    main{max-width:600px}
+    .device{width:min(400px,92vw)}
+    .dex-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+  }
+  @media(min-width:900px){
+    body{padding:24px 24px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+    main{max-width:1080px;display:grid;
+      grid-template-columns:minmax(380px,460px) minmax(0,1fr);
+      column-gap:24px;align-items:start}
+    main>h1,main>.sub,main>.note,main>.reset-row{grid-column:1/-1}
+    h1{font-size:26px}
+    .sub{font-size:14px}
+    .device{grid-column:1;grid-row:3/span 2;position:sticky;top:20px;
+      width:min(440px,100%)}
+    main>.panel{grid-column:2}
+    main>section.panel:first-of-type{margin-top:0}
+    main>.panel.album-panel,main>.panel.dex-panel{grid-column:1/-1;margin-top:20px}
+    .bow{width:88px}
+    .brand{font-size:13.5px}
+    .menu-label{font-size:13px}
+    .hearts{font-size:15px}
+    .bubble{font-size:14.5px}
+    .icon-bar button{min-height:36px}
+    .icon-bar button svg{width:20px;height:20px}
+    .pbtn{width:60px;height:60px;font-size:17px}
+    .pbtn.b{width:66px;height:66px}
+    .btns,.btn-labels{gap:32px}
+    .btn-labels span{width:60px}
+    .btn-labels span:nth-child(2){width:66px}
+    .act{min-height:70px;font-size:14px}
+    .act svg{width:24px;height:24px}
+    .choice{min-height:58px}
+    .residents{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+    .dex-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px}
+    .dex-tile{min-height:96px}
+    .dex-fig{height:56px}
+    .dex-fig img{height:56px;max-width:72px}
+    .route-chip{flex-basis:110px;max-width:180px}
+  }
 </style>
 </head>
 <body>
